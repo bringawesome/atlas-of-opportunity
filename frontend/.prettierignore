@@ -4,5 +4,4 @@ coverage
 
 # Ignore all development files:
 *.html
-*.js
 *.css
