@@ -1,4 +1,3 @@
-import { PropTypes } from 'prop-types'
 import { useCallback, useMemo, useRef } from 'react'
 import { useTheme } from '@mui/system'
 import {
@@ -9,8 +8,9 @@ import {
   VictoryTooltip,
   VictoryVoronoiContainer,
 } from 'victory'
-import Box from '@mui/material/Box'
 import { useIntl } from 'react-intl'
+import Box from '@mui/material/Box'
+import PropTypes from 'prop-types'
 
 import { formatTickNumber, getLineChartDomain, useVictoryTheme, useClientSize } from 'utils/victory'
 import { ChartAxisType } from 'utils/propTypes'
