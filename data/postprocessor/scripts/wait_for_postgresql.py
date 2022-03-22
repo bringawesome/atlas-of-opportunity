@@ -6,29 +6,14 @@ import psycopg2
 
 
 def main(args):
+    dbname = args.database
     params = {
         "host": environ.get("PGHOST", environ.get("PGHOSTADDR", "localhost")),
         "port": environ.get("PGPORT", 5432),
-        "dbname": environ["PGDATABASE"],
+        "dbname": dbname if dbname else environ["PGDATABASE"],
         "user": environ["PGUSER"],
         "password": environ["PGPASSWORD"],
     }
-
-    # table = args.table  # "sa2_2016_aust"
-    # column = args.column  # "pole_of_inaccessibility"
-
-    # SELECT TRUE FROM pg_attribute
-    # WHERE attrelid = 'sa2_2016_aust'::regclass
-    # AND attname = 'pole_of_inaccessibility'
-    # AND NOT attisdropped AND attnum > 0
-
-    # """SELECT TRUE
-    # FROM pg_attribute
-    # WHERE attrelid = %(table)s::regclass
-    # AND attname = %(column)s
-    # AND NOT attisdropped
-    # AND attnum > 0"""
-    # {"table": table, "column": column}
 
     try:
         conn = psycopg2.connect(**params)
@@ -50,10 +35,12 @@ if __name__ == "__main__":
             "database, polling every 5 seconds."
         )
     )
+    parser.add_argument("--database", type=str, help="The database to use")
     parser.add_argument(
         "statement",
         type=str,
-        help="The truthy SQL statement to attempt to execute")
+        help="The truthy SQL statement to attempt to execute",
+    )
     parsed_args = parser.parse_args()
     while not main(parsed_args):
         sleep(5)
